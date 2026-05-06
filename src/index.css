@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@import '@blinkdotnew/ui/styles';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    height: 100%;
+    direction: rtl;
+  }
+
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+    @apply bg-background text-foreground;
+    font-family: 'Noto Kufi Arabic', 'DM Sans', sans-serif;
+  }
+}
+
+/* Break Corner Brand Palette */
+:root {
+  --background: 30 15% 7%;
+  --foreground: 30 10% 95%;
+  --card: 30 12% 11%;
+  --card-foreground: 30 10% 95%;
+  --popover: 30 12% 11%;
+  --popover-foreground: 30 10% 95%;
+  --primary: 355 70% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 62% 47%;
+  --secondary-foreground: 30 15% 7%;
+  --muted: 30 10% 18%;
+  --muted-foreground: 30 8% 55%;
+  --accent: 40 62% 47%;
+  --accent-foreground: 30 15% 7%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 10% 18%;
+  --input: 30 10% 18%;
+  --ring: 355 70% 36%;
+
+  --font-sans: 'Noto Kufi Arabic', 'DM Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.3);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.3);
+  --shadow-sm: 0px 4px 12px -1px hsl(0 0% 0% / 0.4);
+  --shadow: 0px 6px 16px -2px hsl(0 0% 0% / 0.5);
+  --shadow-md: 0px 8px 24px -4px hsl(0 0% 0% / 0.5);
+  --shadow-lg: 0px 12px 32px -4px hsl(0 0% 0% / 0.6);
+  --shadow-xl: 0px 16px 40px -8px hsl(0 0% 0% / 0.7);
+  --shadow-2xl: 0px 24px 48px -12px hsl(0 0% 0% / 0.8);
+
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  --radius: 0.75rem;
+}
+
+:root.dark,
+.theme-linear.dark,
+.theme-glass.dark,
+.theme-midnight.dark,
+.theme-minimal.dark {
+  --background: 30 15% 7%;
+  --foreground: 30 10% 95%;
+  --card: 30 12% 11%;
+  --card-foreground: 30 10% 95%;
+  --popover: 30 12% 11%;
+  --popover-foreground: 30 10% 95%;
+  --primary: 355 70% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 62% 47%;
+  --secondary-foreground: 30 15% 7%;
+  --muted: 30 10% 18%;
+  --muted-foreground: 30 8% 55%;
+  --accent: 40 62% 47%;
+  --accent-foreground: 30 15% 7%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 10% 18%;
+  --input: 30 10% 18%;
+  --ring: 355 70% 45%;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* Card 3D hover */
+.menu-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-1deg);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px hsl(40 62% 47% / 0.2);
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, hsl(40 62% 55%) 0%, hsl(40 80% 72%) 50%, hsl(40 62% 50%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.3) 30%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(20, 10, 5, 0.95) 100%
+  );
+}
+
+/* Category tab active */
+.cat-tab-active {
+  background: hsl(355 70% 36%);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(30 15% 10%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(355 70% 36%);
+  border-radius: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
